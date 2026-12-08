@@ -31,6 +31,10 @@ META = {
         blurb="Job switch, CV, LinkedIn, interviews, salary and learning plans.",
         starters=["Review my CV", "Find roles that fit me in Bengaluru", "Prep me for an interview"]),
 }
+# "Chat log with Rio" Google Doc in each person's Drive folder (the app appends every message).
+LOGS = {'ambaan': '1uC8oh3A2O1WkruDSzNXcp_ZU-lvkg1LbIpx6VdC3S_g', 'dr-sunny': '1ya8MkyawF9Duwpw34gDPh9hYsebXxKG10Vr4QFFyuG4', 'shaji-pappan': '1FYvz478e9EUbdAWdHy_yutSSiz6QhFrpZxU7NCN9uMg', 'punnyalan': '18BOXXI0scsnh6HvN9wbyCC8nOGUl85VFRN_My61Yyp0', 'ranga-annan': '1ZWra_iOrkrkL5x9DA7O_aDhC5dbqYEJ9XKOvWGzFEO4', 'mukundan-unni': '13HW8f5ZKUT9C5OoU_KVStVPgbVWe6whFzJra_rAixn4'}
+# Who manages whom (managers see their reports' chats, and their reports' reports).
+MANAGER = {"dr-sunny": "ambaan", "punnyalan": "shaji-pappan", "mukundan-unni": "shaji-pappan", "ranga-annan": "punnyalan"}
 ORDER = ["ambaan", "dr-sunny", "shaji-pappan", "punnyalan", "ranga-annan", "mukundan-unni"]
 
 
@@ -54,7 +58,8 @@ for key in ORDER + sorted(k for k in files if k not in ORDER):
         ini="".join(w[0] for w in aid.split("-"))[:2].upper(), role="Team member",
         branch="personal" if re.search(r"Ambaan's branch|Branch 1", desc) else "work", lvl=1,
         blurb=desc[:160], starters=["What can you help me with?"])
-    agents.append(dict(id=aid, prompt=body, **meta))
+    agents.append(dict(id=aid, prompt=body, log=LOGS.get(aid), manager=MANAGER.get(aid),
+                       reports=[k for k, v in MANAGER.items() if v == aid], **meta))
 
 data = json.dumps(agents, ensure_ascii=False).replace("<", "\\u003c")
 html = (ROOT / "app" / "template.html").read_text(encoding="utf-8").replace("__AGENTS__", data)
