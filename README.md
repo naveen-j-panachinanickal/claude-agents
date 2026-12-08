@@ -11,6 +11,7 @@ A team of Claude Code agents that works for Rio across every project and every d
 | **Joy Thakkolkaran, "Punnyalan"** (`punnyalan`) | Business Director |
 | **Ranga Annan** (`ranga-annan`) | Health Director (healthy living, personal life). General wellbeing only, **not medical advice**. |
 | **Mukundan Unni** (`mukundan-unni`) | Career Director |
+| **Dr. Sunny** (`dr-sunny`) | Wellbeing Analyst. Reads your email, calendar, Drive and team notes (read-only) to spot patterns in your physical and mental wellbeing. Reports to Ambaan, works with Ranga Annan. Insight, **not diagnosis**. |
 
 Team members under each director come later (see "Adding people").
 
@@ -32,6 +33,7 @@ Urvashi Theatres/
   Business - Joy Thakkolkaran (Punnyalan)/   Notes, Reports/, Team (future sub-agents)/
   Health - Ranga Annan/                      Notes, Reports/, Team (future sub-agents)/
   Career - Mukundan Unni/                    Notes, Reports/, Team (future sub-agents)/
+  Dr. Sunny (Wellbeing Analyst)/             Notes, Reports/ (private check-ups)
 ```
 
 The agents use the **Google Drive connector** to work there, so make sure Google Drive (and Google Docs) are connected in Claude (Settings > Connectors). If a session has no Drive access, they fall back to `~/claude-agents/notes/` on that computer and tell you.
@@ -58,7 +60,7 @@ git clone https://github.com/naveen-j-panachinanickal/claude-agents.git $HOME\cl
 
 - Start with Ambaan: `claude --agent ambaan`
 - Start as the CEO: `claude --agent shaji-pappan`
-- In any session, call someone by name: "ask Ranga Annan for a simple weekly workout plan".
+- In any session, call someone by name: "ask Ranga Annan for a simple weekly workout plan", or "Dr. Sunny, give me a check-up on the last month".
 - See the team: type `/agents` in Claude Code.
 
 ## Updating
